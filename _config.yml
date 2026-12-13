@@ -1,11 +1,9 @@
 title: Behind The Bits
 description: Weekly blog posts about game development and the video game industry.
-url: ""
-baseurl: ""
+
+url: "https://araugvit.github.io"
+baseurl: "/behind-the-bits"
+
 markdown: kramdown
 permalink: /:categories/:title/
 plugins: []
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - README.md
