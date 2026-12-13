@@ -1,0 +1,55 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero">
+  <p class="eyebrow">GAME DEVELOPMENT • INDUSTRY • DESIGN</p>
+  <h1>BEHIND THE BITS</h1>
+  <p class="hero-subtitle">Weekly blog posts about everything in game development and the video game industry.</p>
+</section>
+
+<section class="release-section">
+  <div class="section-heading">
+    <span class="section-kicker">LATEST FROM THE BLOG</span>
+    <h2>NEW RELEASE</h2>
+  </div>
+
+  {% assign featured_post = site.posts.first %}
+  {% if featured_post %}
+    <a class="featured-post" href="{{ featured_post.url | relative_url }}">
+      <div class="featured-image">
+        {% if featured_post.image %}
+          <img src="{{ featured_post.image | relative_url }}" alt="{{ featured_post.title }}">
+        {% else %}
+          <img src="{{ '/assets/images/godot-grid-pathfinding.svg' | relative_url }}" alt="Grid-based pathfinding illustration">
+        {% endif %}
+      </div>
+      <div class="featured-copy">
+        <p class="post-category">{{ featured_post.category | default: "GAME DEVELOPMENT" }}</p>
+        <h3>{{ featured_post.title }}</h3>
+        <p>{{ featured_post.description }}</p>
+        <time datetime="{{ featured_post.date | date_to_xmlschema }}">{{ featured_post.date | date: "%m · %d · %Y" }}</time>
+        <span class="read-link">READ ARTICLE →</span>
+      </div>
+    </a>
+  {% else %}
+    <div class="empty-state">
+      <h3>Your first post goes here.</h3>
+      <p>Add a Markdown file to the <code>_posts</code> folder to feature it on the homepage.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="more-posts">
+  <h2>MORE POSTS</h2>
+  <div class="post-list">
+    {% for post in site.posts offset:1 %}
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <span>{{ post.date | date: "%m · %d · %Y" }}</span>
+        <strong>{{ post.title }}</strong>
+        <span aria-hidden="true">→</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

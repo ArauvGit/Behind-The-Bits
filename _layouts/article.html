@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="article-shell">
+  <header class="article-header">
+    <p class="article-category">{{ page.category | default: "GAME DEVELOPMENT" }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="article-description">{{ page.description }}</p>{% endif %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+  </header>
+
+  {% if page.toc %}
+  <nav class="table-of-contents" aria-label="Table of contents">
+    <h2>IN THIS ARTICLE</h2>
+    <ol>
+      {% for item in page.toc %}
+        <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <div class="article-content">
+    {{ content }}
+  </div>
+  <div class="article-end">
+    <span>END OF ARTICLE</span>
+    <a href="{{ '/' | relative_url }}">← MORE FROM BEHIND THE BITS</a>
+  </div>
+</article>
