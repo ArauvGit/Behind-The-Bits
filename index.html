@@ -4,14 +4,14 @@ title: Home
 ---
 
 <section class="hero">
-  <p class="eyebrow">GAME DEVELOPMENT • INDUSTRY • DESIGN</p>
-  <h1>BEHIND THE BITS</h1>
+  <div class = "silkscreen-regular">
+    <h1>BEHIND THE BITS</h1>
+  </div>
   <p class="hero-subtitle">Weekly blog posts about everything in game development and the video game industry.</p>
 </section>
 
 <section class="release-section">
   <div class="section-heading">
-    <span class="section-kicker">LATEST FROM THE BLOG</span>
     <h2>NEW RELEASE</h2>
   </div>
 
@@ -30,7 +30,6 @@ title: Home
         <h3>{{ featured_post.title }}</h3>
         <p>{{ featured_post.description }}</p>
         <time datetime="{{ featured_post.date | date_to_xmlschema }}">{{ featured_post.date | date: "%m · %d · %Y" }}</time>
-        <span class="read-link">READ ARTICLE →</span>
       </div>
     </a>
   {% else %}

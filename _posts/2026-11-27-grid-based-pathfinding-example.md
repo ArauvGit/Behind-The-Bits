@@ -18,9 +18,22 @@ toc:
 
 ## Introduction to pathfinding {#introduction}
 
-Pathfinding is the process of finding a route between two points while avoiding obstacles. In games, it is commonly used for character movement, enemy navigation, and strategy-game units.
+In video games, whenever there is a hero, there is usually always an enemy in some way, shape, or form. 
+These enemies exist in order to bring a sense of challenge by threatening danger to the player. However, in order to bring that danger, they need to be dangerous - and this only comes through intelligence. They need to be smart enough so that they can move towards the player while also avoiding obstacles. This process is called pathfinding.
+Pathfinding involves around finding an optimal path towards the target - which, in this case, is the player. There are many varieties of algorithms that can find these paths:
 
-One widely used approach is A* (A-Star). It searches for a low-cost route by considering both the distance already travelled and an estimate of the remaining distance.
+***-Depth First Search (DFS)*** - An algorithm where each possible path that the enemy can take is explored. Uses little computing power, but is very slow as each path is explored, including the long and useless ones. 
+
+***-Breadth First Search (BFS)*** - An algorithm where every possible path that the enemy can take is explored at once using layers. Faster than DFS, but takes a lot more computational power.
+
+***-Greedy Best-First Search*** - An algorithm that uses heuristics to have a goal-based search for the target. Very fast and efficient, but gets sidetracked by obstacles easily. 
+
+
+***-Heuristics*** - an educated guess for the target of the search rather than an exact, blind calculation. Much faster and efficient than an exact calculation. 
+  
+***-Dijkstra's algorithm*** - An algorithm that uses distance calculations in order to find the most efficient path possible. However, fails at certain edge cases and does not use heuristics, so it searches blindly. 
+
+I'm going to be discussing the A* (pronounced A-star) algorithm, which combines the principles of Dijikstra's algorithm and the heuristics in Greedy-Best-First-Search for maximum efficiency and accuracy in grid-based environments.
 
 ## Setting up AStarGrid2D {#setup}
 

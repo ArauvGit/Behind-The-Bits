@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Guide to Grid-Based Pathfinding in Godot | Behind The Bits</title>
+  <meta name="description" content="Godot’s AStarGrid2D node makes grid-based pathfinding easy, whether you’re making a retro remake or a modern title.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  
+    <link rel="stylesheet" href="/assets/css/article.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght,ELSH@100..900,2&family=Silkscreen&display=swap" rel="stylesheet"
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">BEHIND THE BITS<span>_</span></a>
+    <span class="header-note">NOTES FROM THE WORLD OF GAMES</span>
+  </header>
+  <main><article class="article-shell">
+  <header class="article-header">
+    <p class="article-category">GODOT • PROGRAMMING</p>
+    <h1>A Guide to Grid-Based Pathfinding in Godot</h1>
+    <p class="article-description">Godot’s AStarGrid2D node makes grid-based pathfinding easy, whether you’re making a retro remake or a modern title.</p>
+    <time datetime="2026-11-27T00:00:00-05:00">November 27, 2026</time>
+  </header>
+
+  
+  <nav class="table-of-contents" aria-label="Table of contents">
+    <h2>IN THIS ARTICLE</h2>
+    <ol>
+      
+        <li><a href="#introduction">Introduction to pathfinding</a></li>
+      
+        <li><a href="#setup">Setting up AStarGrid2D</a></li>
+      
+        <li><a href="#target-cell">Updating the target cell</a></li>
+      
+        <li><a href="#final-result">The final result</a></li>
+      
+    </ol>
+  </nav>
+  
+
+  <div class="article-content">
+    <h2 id="introduction">Introduction to pathfinding</h2>
+
+<p>In video games, whenever there is a hero, there is usually always an enemy in some way, shape, or form. 
+These enemies exist in order to bring a sense of challenge by threatening danger to the player. However, in order to bring that danger, they need to be dangerous - and this only comes through intelligence. They need to be smart enough so that they can move towards the player while also avoiding obstacles. This process is called pathfinding.
+Pathfinding involves around finding an optimal path towards the target - which, in this case, is the player. There are many varieties of algorithms that can find these paths:</p>
+
+<p><strong><em>-Depth First Search (DFS)</em></strong> - An algorithm where each possible path that the enemy can take is explored. Uses little computing power, but is very slow as each path is explored, including the long and useless ones.</p>
+
+<p><strong><em>-Breadth First Search (BFS)</em></strong> - An algorithm where every possible path that the enemy can take is explored at once using layers. Faster than DFS, but takes a lot more computational power.</p>
+
+<p><strong><em>-Greedy Best-First Search</em></strong> - An algorithm that uses heuristics to have a goal-based search for the target. Very fast and efficient, but gets sidetracked by obstacles easily.</p>
+
+<p><strong><em>-Heuristics</em></strong> - an educated guess for the target of the search rather than an exact, blind calculation. Much faster and efficient than an exact calculation.</p>
+
+<p><strong><em>-Dijkstra’s algorithm</em></strong> - An algorithm that uses distance calculations in order to find the most efficient path possible. However, fails at certain edge cases and does not use heuristics, so it searches blindly.</p>
+
+<p>I’m going to be discussing the A* (pronounced A-star) algorithm, which combines the principles of Dijikstra’s algorithm and the heuristics in Greedy-Best-First-Search for maximum efficiency and accuracy in grid-based environments.</p>
+
+<h2 id="setup">Setting up AStarGrid2D</h2>
+
+<p>Godot includes the <code class="language-plaintext highlighter-rouge">AStarGrid2D</code> class, which is designed for pathfinding on a regular grid. Start by creating an instance and configuring its region and cell size to match your map.</p>
+
+<div class="language-gdscript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">var</span> <span class="n">astar</span> <span class="p">:</span><span class="o">=</span> <span class="n">AStarGrid2D</span><span class="o">.</span><span class="n">new</span><span class="p">()</span>
+
+<span class="n">astar</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="n">Rect2i</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="n">astar</span><span class="o">.</span><span class="n">cell_size</span> <span class="o">=</span> <span class="kt">Vector2</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+<span class="n">astar</span><span class="o">.</span><span class="n">diagonal_mode</span> <span class="o">=</span> <span class="n">AStarGrid2D</span><span class="o">.</span><span class="n">DIAGONAL_MODE_NEVER</span>
+<span class="n">astar</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p>After setting up the grid, mark any blocked cells as solid. The coordinates must correspond to cells in your tile map.</p>
+
+<div class="language-gdscript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">astar</span><span class="o">.</span><span class="n">set_point_solid</span><span class="p">(</span><span class="n">Vector2i</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="bp">true</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h2 id="target-cell">Updating the target cell</h2>
+
+<p>When the destination changes, request a new path using the start and target cell coordinates.</p>
+
+<div class="language-gdscript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">var</span> <span class="n">path</span><span class="p">:</span> <span class="kt">Array</span><span class="p">[</span><span class="n">Vector2i</span><span class="p">]</span> <span class="o">=</span> <span class="n">astar</span><span class="o">.</span><span class="n">get_id_path</span><span class="p">(</span>
+    <span class="n">Vector2i</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">Vector2i</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<p>You can then convert the returned cell coordinates into world positions for your character or navigation system. Make sure the start and destination are inside the configured region and are not blocked.</p>
+
+<h2 id="final-result">The final result</h2>
+
+<p>With the grid configured and obstacles marked, <code class="language-plaintext highlighter-rouge">AStarGrid2D</code> can calculate a route across the map. The illustration below shows a sample route from a starting cell to a destination.</p>
+
+<p><img src="/assets/images/godot-grid-pathfinding.svg" alt="A highlighted route across a grid" /></p>
+
+<p>This is a starter example. Adapt the grid dimensions, cell size, obstacle data, and movement logic to fit your own project.</p>
+
+  </div>
+  <div class="article-end">
+    <span>END OF ARTICLE</span>
+    <a href="/">← MORE FROM BEHIND THE BITS</a>
+  </div>
+</article>
+</main>
+  <footer class="site-footer">
+    <a href="/">← BACK TO HOME</a>
+    <span>BEHIND THE BITS © 2026</span>
+  </footer>
+</body>
+</html>
